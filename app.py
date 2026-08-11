@@ -23,16 +23,6 @@ def carregar_base():
 
 df = carregar_base()
 
-df["Data de Amostragem"] = pd.to_datetime(
-    df["Data de Amostragem"],
-    errors="coerce"
-)
-
-df["x"] = pd.to_numeric(
-    df["x"],
-    errors="coerce"
-)
-
 # ============================================================
 # TÍTULO
 # ============================================================
