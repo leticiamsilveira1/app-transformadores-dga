@@ -36,6 +36,7 @@ def carregar_base():
     df["Data de Amostragem"] = pd.to_datetime(
         df["Data de Amostragem"],
         errors="coerce"
+        format="mixed"
     )
 
     return df
