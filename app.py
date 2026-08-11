@@ -19,6 +19,25 @@ st.set_page_config(
 @st.cache_data
 def carregar_base():
     df = pd.read_csv("data/base_motor.csv")
+
+    # Corrige as datas de TR01 e TR02,
+    # que foram exportadas para a coluna "Unnamed: 6"
+    if "Unnamed: 6" in df.columns:
+        mascara = (
+            df["Data de Amostragem"].isna()
+            & df["Unnamed: 6"].notna()
+        )
+
+        df.loc[mascara, "Data de Amostragem"] = (
+            df.loc[mascara, "Unnamed: 6"]
+        )
+
+    # Garante que a coluna seja reconhecida como data
+    df["Data de Amostragem"] = pd.to_datetime(
+        df["Data de Amostragem"],
+        errors="coerce"
+    )
+
     return df
 
 df = carregar_base()
