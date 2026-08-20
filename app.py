@@ -42,7 +42,16 @@ def carregar_base():
     return df
 
 df = carregar_base()
+st.subheader("Diagnóstico da base carregada")
 
+st.write("Quantidade de linhas e colunas:")
+st.write(df.shape)
+
+st.write("Colunas encontradas:")
+st.write(df.columns.tolist())
+
+st.write("Primeiras linhas:")
+st.dataframe(df.head(10), use_container_width=True)
 # ============================================================
 # TÍTULO
 # ============================================================
